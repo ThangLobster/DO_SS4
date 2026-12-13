@@ -1,0 +1,18 @@
+# Tự động được nạp cùng docker-compose.yml khi chạy môi trường Dev/Staging
+version: '3.8'
+
+services:
+  backend:
+    environment:
+      - ENV=staging
+      - JAVA_TOOL_OPTIONS=-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005
+    ports:
+      - "8080:8080"
+      - "5005:5005" # Mở port Remote Debug
+    deploy:
+      replicas: 1
+
+  postgres:
+    # Mở port DB trên host để dev/QA dễ dàng kiểm tra dữ liệu ở môi trường Staging
+    ports:
+      - "5432:5432"
